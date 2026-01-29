@@ -1,0 +1,245 @@
+erDiagram
+    auth_permission }o--|| django_content_type : describes
+    auth_group ||--o{ auth_group_permissions : grants
+    auth_permission ||--o{ auth_group_permissions : included
+    auth_permission ||--o{ auth_user_user_permissions : assigned
+    auth_user ||--o{ auth_user_user_permissions : has_perm
+    auth_user ||--o{ auth_user_groups : in_group
+    auth_group ||--o{ auth_user_groups : members
+
+    apps_department ||--o{ apps_thesis : owns
+    apps_department ||--o{ apps_certificate_request : receives
+    apps_author ||--o{ apps_thesis_authors : participates
+    apps_thesis ||--o{ apps_thesis_authors : has_authors
+    apps_thesis ||--o{ apps_generateddocument : has_docs
+    apps_thesis ||--o{ apps_certificate_request : requested_for
+    apps_thesis ||--o{ apps_thesisview : viewed
+    apps_thesis ||--o{ apps_thesisreviewlog : reviewed_by
+    apps_thesis ||--o{ apps_accesscode : unlocked_by
+    auth_user ||--o{ apps_accesscode : creates_codes
+    auth_user ||--o{ apps_activitylog : records
+    auth_user ||--o{ apps_systemnote : creates
+    auth_user ||--|| apps_userprofile : has_profile
+    auth_user ||--o{ apps_thesisview : views
+    auth_user ||--o{ apps_thesisreviewlog : reviews
+    auth_user ||--o{ django_admin_log : admin_actions
+    auth_user ||--o{ apps_guestsessioninfo : guest_sessions
+
+    django_content_type {
+        INTEGER id PK
+        VARCHAR100 app_label
+        VARCHAR100 model
+    }
+
+    auth_permission {
+        INTEGER id PK
+        VARCHAR255 name
+        INTEGER content_type_id FK
+        VARCHAR100 codename
+    }
+
+    auth_group {
+        INTEGER id PK
+        VARCHAR150 name
+    }
+
+    auth_group_permissions {
+        BIGINT id PK
+        INTEGER group_id FK
+        INTEGER permission_id FK
+    }
+
+    auth_user {
+        INTEGER id PK
+        VARCHAR128 password
+        TIMESTAMPTZ last_login
+        BOOLEAN is_superuser
+        VARCHAR150 username
+        VARCHAR150 first_name
+        VARCHAR150 last_name
+        VARCHAR254 email
+        BOOLEAN is_staff
+        BOOLEAN is_active
+        TIMESTAMPTZ date_joined
+    }
+
+    auth_user_user_permissions {
+        BIGINT id PK
+        INTEGER user_id FK
+        INTEGER permission_id FK
+    }
+
+    auth_user_groups {
+        BIGINT id PK
+        INTEGER user_id FK
+        INTEGER group_id FK
+    }
+
+    apps_department {
+        BIGINT id PK
+        VARCHAR100 name
+        VARCHAR10 code
+    }
+
+    apps_author {
+        BIGINT id PK
+        VARCHAR200 name
+        VARCHAR255 email
+        VARCHAR20 course
+        VARCHAR1 gender
+        BIGINT department_id FK
+    }
+
+    apps_thesis {
+        BIGINT id PK
+        VARCHAR500 title
+        TEXT abstract
+        TEXT keywords
+        VARCHAR255 document_file
+        VARCHAR20 status
+        VARCHAR50 tracking_code
+        TIMESTAMPTZ submitted_at
+        TIMESTAMPTZ approved_at
+        INTEGER view_count
+        INTEGER download_count
+        BIGINT department_id FK
+        VARCHAR100 adviser
+        VARCHAR20 submissionType
+        VARCHAR255 executive_summary_file
+        VARCHAR1000 document_file_absolute_path
+        VARCHAR1000 executive_summary_absolute_path
+        TIMESTAMPTZ deleted_at
+        INTEGER deleted_by_id
+    }
+
+    apps_thesis_authors {
+        BIGINT id PK
+        BIGINT thesis_id FK
+        BIGINT author_id FK
+    }
+
+    apps_accesscode {
+        BIGINT id PK
+        VARCHAR20 code
+        VARCHAR10 status
+        VARCHAR100 used_by_name
+        VARCHAR100 used_by_email
+        TIMESTAMPTZ used_at
+        TIMESTAMPTZ created_at
+        VARCHAR50 batch_id
+        INTEGER created_by_id FK
+        BIGINT thesis_id FK
+    }
+
+    apps_generateddocument {
+        BIGINT id PK
+        VARCHAR20 doc_type
+        VARCHAR255 file
+        JSON metadata
+        TIMESTAMPTZ created_at
+        INTEGER created_by_id FK
+        BIGINT thesis_id FK
+        BOOLEAN delivered_on_time
+    }
+
+    apps_certificate_request {
+        BIGINT id PK
+        VARCHAR255 requestor_name
+        VARCHAR1 gender
+        VARCHAR20 category
+        VARCHAR20 course
+        VARCHAR20 doc_type
+        TIMESTAMPTZ requested_at
+        TIMESTAMPTZ delivered_at
+        BOOLEAN delivered_on_time
+        INTEGER created_by_id FK
+        BIGINT department_id FK
+        BIGINT thesis_id FK
+        VARCHAR255 executive_summary_file_absolute_path
+        VARCHAR1000 executive_summary_absolute_path
+    }
+
+    apps_thesisview {
+        BIGINT id PK
+        VARCHAR255 guest_identifier
+        INET ip_address
+        TEXT user_agent
+        TIMESTAMPTZ viewed_at
+        INTEGER user_id FK
+        BIGINT thesis_id FK
+        BIGINT department_id FK
+        VARCHAR20 course
+        VARCHAR1 gender
+    }
+
+    apps_thesisreviewlog {
+        BIGINT id PK
+        TIMESTAMPTZ review_started_at
+        TIMESTAMPTZ review_ended_at
+        INTEGER review_duration_seconds
+        BOOLEAN approved
+        INTEGER reviewer_id FK
+        BIGINT thesis_id FK
+    }
+
+    django_admin_log {
+        INTEGER id PK
+        TIMESTAMPTZ action_time
+        TEXT object_repr
+        SMALLINT action_flag
+        TEXT change_message
+        INTEGER user_id FK
+        INTEGER content_type_id FK
+        TEXT object_id
+    }
+
+    django_migrations {
+        BIGINT id PK
+        VARCHAR255 app
+        VARCHAR255 name
+        TIMESTAMPTZ applied
+    }
+
+    django_session {
+        VARCHAR40 session_key PK
+        TEXT session_data
+        TIMESTAMPTZ expire_date
+    }
+
+    apps_systemnote {
+        BIGINT id PK
+        VARCHAR200 title
+        TEXT content
+        VARCHAR20 category
+        TIMESTAMPTZ created_at
+        INTEGER created_by_id FK
+    }
+
+    apps_activitylog {
+        BIGINT id PK
+        VARCHAR100 action
+        JSONB details
+        TIMESTAMPTZ timestamp
+        INTEGER user_id FK
+        TEXT description
+    }
+
+    apps_userprofile {
+        BIGINT id PK
+        VARCHAR20 role
+        INTEGER user_id FK
+    }
+
+    apps_guestsessioninfo {
+        BIGINT id PK
+        VARCHAR255 session_id
+        INET ip_address
+        VARCHAR100 first_name
+        VARCHAR100 last_name
+        VARCHAR1 gender
+        VARCHAR50 category
+        VARCHAR20 course
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ expires_at
+        INTEGER user_id FK
+    }

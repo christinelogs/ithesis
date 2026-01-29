@@ -1,0 +1,51 @@
+flowchart TB
+    Librarian(["Librarian / Staff"])
+
+    subgraph Level_2_Librarian
+        P21([2.1 Authenticate Librarian])
+        P22([2.2 Upload / Curate Thesis])
+        P222([2.2.1 Tag and Metadata])
+        P223([2.2.2 Store Files & Summary])
+        P23([2.3 Review Submissions])
+        P231([2.3.1 Approve / Reject])
+        P24([2.4 Generate Access Codes])
+        P25([2.5 Generate Certificates / Docs])
+    end
+
+    Dauth_user[(db auth_user)]
+    Dpermissions[(db auth_user_user_permissions)]
+    Dthesis[(db apps_thesis)]
+    Daccesscode[(db apps_accesscode)]
+    Ddocs[(db apps_generateddocument)]
+    Dcert[(db apps_certificate_request)]
+    Dviews[(db apps_thesisview)]
+    Ddept[(db apps_department)]
+
+    Librarian -->|"Username, password"| P21
+    P21 -->|"User profile data"| Dauth_user
+    P21 -->|"Role verification"| Dpermissions
+    P21 -->|"Verified librarian role"| P22
+    P21 -->|"Verified librarian role"| P23
+    P21 -->|"Verified librarian role"| P24
+    P21 -->|"Verified librarian role"| P25
+
+    P22 -->|"Thesis file, metadata"| P222
+    P222 -->|"Tags / metadata updates"| P223
+    P223 -->|"Store thesis & summary"| Dthesis
+    P223 -->|"Generated docs/meta"| Ddocs
+    P223 -->|"Dept linkage"| Ddept
+
+    P23 -->|"Pending submissions"| Dthesis
+    P23 -->|"Usage context (views)"| Dviews
+    P23 --> P231
+    P231 -->|"Decision + feedback"| Dthesis
+    P231 -->|"Triggers certificates"| Dcert
+
+    P24 -->|"Access code batch"| Daccesscode
+    P24 -->|"Access code output"| Librarian
+
+    P25 -->|"Certificate / doc request"| Dcert
+    P25 -->|"Generate / export"| Ddocs
+    P25 -->|"Delivery update"| Dcert
+    P25 -->|"Provide to requester"| Librarian
+

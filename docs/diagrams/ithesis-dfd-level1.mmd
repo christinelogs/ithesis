@@ -1,0 +1,59 @@
+flowchart TB
+    %% External entities
+    ExternalUsers(["Students / Faculty / Researchers"])
+    AdminLibrarian(["Admin / Librarian"])
+
+    %% Processes
+    subgraph Level_1_DFD
+        P10([1.0 User Access & Profile])
+        P20([2.0 Search & Retrieval])
+        P30([3.0 Viewing & Access Control])
+        P40([4.0 Submission & Certification])
+        P50([5.0 Analytics & Activity Tracking])
+    end
+
+    %% Data stores
+    Dauth_user[(db auth_user)]
+    Dprofile[(db apps_userprofile)]
+    Dactivity[(db apps_activitylog)]
+    Dthesis[(db apps_thesis)]
+    Dauthor[(db apps_author)]
+    Ddept[(db apps_department)]
+    Daccesscode[(db apps_accesscode)]
+    Dsession[(db django_session)]
+    Dcert[(db apps_certificate_request)]
+    Ddocs[(db apps_generateddocument)]
+    Dviews[(db apps_thesisview)]
+
+    %% Flows
+    ExternalUsers -->|"Signup / login details"| P10
+    P10 -->|"User account, flags"| Dauth_user
+    P10 -->|"Profile role"| Dprofile
+    P10 -->|"Access log"| Dactivity
+
+    P10 -->|"Authorized user"| P20
+    P10 -->|"Authorized user"| P30
+    P10 -->|"Authorized user"| P40
+
+    P20 -->|"Keywords, filters"| Dthesis
+    P20 -->|"Author lookup"| Dauthor
+    P20 -->|"Department filter"| Ddept
+    Dthesis -->|"Search results"| P20
+    P20 -->|"Result list"| ExternalUsers
+
+    P30 -->|"Thesis ID"| Dthesis
+    P30 -->|"Access code validation"| Daccesscode
+    P30 -->|"Session cache"| Dsession
+    P30 -->|"PDF / view update"| ExternalUsers
+    P30 -->|"View event"| Dviews
+
+    P40 -->|"Submission data, files"| Dthesis
+    P40 -->|"Executive summary / doc gen"| Ddocs
+    P40 -->|"Certificate request"| Dcert
+    P40 -->|"Access code requests"| Daccesscode
+    P40 -->|"Status / delivery info"| ExternalUsers
+
+    P50 -->|"View and submission events"| Dactivity
+    P50 -->|"Thesis stats / counts"| Dthesis
+    P50 -->|"Usage reports"| AdminLibrarian
+

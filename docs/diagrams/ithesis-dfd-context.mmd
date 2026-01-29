@@ -1,0 +1,17 @@
+flowchart TB
+    %% External entities
+    StudentAuthor([Student Author])
+    Librarian([Librarian])
+    GuestResearcher([Guest Researcher])
+    Admin([Admin / IT])
+
+    %% System boundary
+    subgraph Context_Level
+        P0((iThesis Platform))
+    end
+
+    StudentAuthor -->|"Submit thesis, request certificates"| P0
+    Librarian -->|"Review submissions, manage access codes, notes"| P0
+    GuestResearcher -->|"Browse theses, view executive summaries"| P0
+    Admin -->|"Monitor logs, configure system"| P0
+

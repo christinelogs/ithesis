@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+/* Screenshot Protection Styles */
+.screenshot-protection {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+  
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  
+  /* Prevent text selection */
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  -khtml-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  
+  /* Prevent drag and drop */
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+  
+  /* Prevent context menu */
+  -webkit-context-menu: none !important;
+  -moz-context-menu: none !important;
+  -ms-context-menu: none !important;
+  context-menu: none !important;
+  
+  /* Prevent image dragging */
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+  
+  /* Additional protection */
+  pointer-events: auto !important;
+  -webkit-pointer-events: auto !important;
+  -moz-pointer-events: auto !important;
+  -ms-pointer-events: auto !important;
+}
+
+/* Watermark protection overlay */
+.watermark-protection {
+  position: relative;
+}
+
+.watermark-protection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* PDF content protection */
+.pdf-content {
+  position: relative;
+  z-index: 2;
+}
+
+.pdf-content canvas {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+}
+
+/* Tailwind v4 theme tokens */
+@theme {
+  /* Colors */
+  --color-primary: #731B2A;
+  --color-primary-dark: #4E0F1A;
+  --color-primary-light: #A34B5D;
+  --color-accent: #E9C6CC;
+  --color-accent-soft: #F3DADF;
+  --color-chocolate: #2A0C0F;
+
+  /* Fonts */
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 30px rgba(115, 27, 42, 0.15);
+
+  /* Background images */
+  --bg-hero-corner: radial-gradient(900px 900px at 105% 50%, rgba(115, 27, 42, 0.2), transparent 60%);
+  --bg-hero-top-left: radial-gradient(600px 600px at -10% -10%, rgba(115, 27, 42, 0.85), transparent 60%);
+  --bg-section-wash: radial-gradient(1200px 600px at 50% 0%, rgba(115, 27, 42, 0.08), transparent 60%);
+}
+
+/* Base resets and font setup */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body, #root {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  @apply antialiased text-chocolate/90 bg-white font-sans;
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+}
+
+/* Responsive images and media */
+img, video, canvas, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Utility helpers matching the design */
+.container-page {
+  @apply max-w-[calc(100vw-12rem)] mx-auto px-4 sm:px-6 lg:px-8 2xl:max-w-[1920px];
+}
+
+/* Responsive utilities */
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: clamp(1rem, 3vw, 6rem);
+    padding-right: clamp(1rem, 3vw, 6rem);
+  }
+}
+
+@media (min-width: 1536px) {
+  .container-page {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-primary text-white px-5 py-3 text-sm font-semibold shadow-soft hover:bg-primary-dark transition;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full bg-accent text-primary-dark px-5 py-3 text-sm font-semibold hover:bg-accent-soft transition;
+}
+
+.section-card {
+  @apply bg-white/80 backdrop-blur shadow-soft rounded-2xl border border-primary/10;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.brand-name {
+  font-family: var(--font-sans), 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Responsive table wrapper */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+/* Prevent layout shift on zoom */
+@media (hover: hover) {
+  .hover\:scale-105:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Smooth scrolling for all elements */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Better focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Responsive grid improvements */
+@media (min-width: 768px) {
+  .grid-responsive {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+/* Fix for inputs and selects being responsive */
+input, select, textarea, button {
+  max-width: 100%;
+}
+
+/* Prevent horizontal scroll from modal backdrops */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1.125rem; }
+}
+
+/* Better sidebar responsiveness */
+@media (max-width: 1023px) {
+  aside.section-card {
+    position: relative !important;
+    top: auto !important;
+  }
+}

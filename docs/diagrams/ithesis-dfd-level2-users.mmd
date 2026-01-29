@@ -1,0 +1,48 @@
+flowchart TB
+    External(["Students / Faculty / Outside Researchers"])
+
+    subgraph Level_2_User
+        P10["1.0 Provide Profile / Login"]
+        P12["1.2 Search Thesis Repository"]
+        P13["1.3 Submit Thesis (Students)"]
+        P21["2.1 Process Search Query"]
+        P31["3.1 Request Thesis Viewing"]
+        P32["3.2 Load PDF & Update Views"]
+        P41["4.1 Validate Access Code"]
+        P42["4.2 Store Thesis & Summary"]
+    end
+
+    Dprofile[(db apps_userprofile)]
+    Dthesis[(db apps_thesis)]
+    Dauthor[(db apps_author)]
+    Ddept[(db apps_department)]
+    Daccesscode[(db apps_accesscode)]
+    Dsession[(db django_session)]
+    Dviews[(db apps_thesisview)]
+    Ddocs[(db apps_generateddocument)]
+
+    External -->|"Name, user type, login"| P10
+    P10 -->|"User profile data"| Dprofile
+    P10 -->|"Access granted"| P12
+    P10 -->|"Access granted"| P13
+
+    P12 -->|"Keywords, filters"| P21
+    P21 -->|"Search results"| P12
+    P21 -->|"Query data"| Dthesis
+    P21 -->|"Author lookup"| Dauthor
+    P21 -->|"Department filter"| Ddept
+
+    P12 -->|"Thesis ID"| P31
+    P31 -->|"Access code check"| P41
+    P41 -->|"Code lookup"| Daccesscode
+    P41 -->|"Validated code"| P32
+    P32 -->|"Load PDF"| Dthesis
+    P32 -->|"View count update"| Dviews
+    P32 -->|"PDF content"| External
+    P32 -->|"Session cache"| Dsession
+
+    P13 -->|"Access code, thesis doc, summary"| P42
+    P42 -->|"Store thesis + summary"| Dthesis
+    P42 -->|"Generate docs"| Ddocs
+    P42 -->|"Submission confirmation"| External
+

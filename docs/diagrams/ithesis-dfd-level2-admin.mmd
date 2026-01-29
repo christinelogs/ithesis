@@ -1,0 +1,47 @@
+flowchart TB
+    Admin([Administrator])
+
+    subgraph Level_2_Admin
+        P31([1.1 Authenticate Administrator])
+        P311([1.2 Manage Librarian Accounts])
+        P33([1.3 Configure Departments & Permissions])
+        P34([1.4 Usage Analytics & Reports])
+        P51([2.1 Query Activity Logs])
+        P52([2.2 Aggregate Thesis Analytics])
+        P53([2.3 Generate Reports])
+    end
+
+    Dauth_user[(db auth_user)]
+    Dpermissions[(db auth_user_user_permissions)]
+    Dgroups[(db auth_user_groups)]
+    Dadminlog[(db django_admin_log)]
+    Dsystemnote[(db apps_systemnote)]
+    Dactivity[(db apps_activitylog)]
+    Dthesis[(db apps_thesis)]
+    Ddept[(db apps_department)]
+
+    Admin -->|"Username, password"| P31
+    P31 -->|"User profile data"| Dauth_user
+    P31 -->|"Verified admin role"| Dpermissions
+    P31 -->|"Verified admin role"| Dgroups
+    P31 -->|"Verified admin role"| P311
+    P31 -->|"Verified admin role"| P33
+    P31 -->|"Verified admin role"| P34
+
+    P311 -->|"Create librarian / staff"| Dauth_user
+    P311 -->|"Assign permissions"| Dpermissions
+    P311 -->|"Group memberships"| Dgroups
+    P311 -->|"Account created"| Admin
+
+    P33 -->|"Dept config"| Ddept
+    P33 -->|"System notes / changes"| Dsystemnote
+    P33 -->|"Config log"| Dadminlog
+    P33 -->|"Confirmation"| Admin
+
+    P34 --> P51
+    P51 -->|"View logs"| Dactivity
+    P51 -->|"Usage stats"| P52
+    P52 -->|"Popular topics, downloads, views"| Dthesis
+    P52 -->|"Aggregated metrics"| P53
+    P53 -->|"Reports (PDF/Excel)"| Admin
+

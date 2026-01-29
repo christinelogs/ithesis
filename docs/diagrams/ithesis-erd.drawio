@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" modified="2025-12-13T00:00:00.000Z" agent="8.0.0" etag="ithesis-erd" version="20.8.13" type="device">
+  <diagram id="ithesis-erd" name="ERD">
+    <mxGraphModel dx="1200" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- Tables -->
+        <mxCell id="asset_categories" value="&lt;b&gt;asset_categories&lt;/b&gt;&lt;br/&gt;category_id (PK)&lt;br/&gt;category_name&lt;br/&gt;category_description&lt;br/&gt;parent_category_id&lt;br/&gt;expected_lifetime_months" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="240" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="apps_department" value="&lt;b&gt;apps_department&lt;/b&gt;&lt;br/&gt;department_id (PK)&lt;br/&gt;department_name&lt;br/&gt;department_code" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="240" width="240" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="resource_optimization_recommendations" value="&lt;b&gt;resource_optimization_recommendations&lt;/b&gt;&lt;br/&gt;recommendation_id (PK)&lt;br/&gt;department_id&lt;br/&gt;asset_id&lt;br/&gt;recommendation_type&lt;br/&gt;title&lt;br/&gt;description&lt;br/&gt;projected_savings&lt;br/&gt;priority" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="280" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="asset_statuses" value="&lt;b&gt;asset_statuses&lt;/b&gt;&lt;br/&gt;status_id (PK)&lt;br/&gt;status_name&lt;br/&gt;description&lt;br/&gt;is_available" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="230" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;br/&gt;user_id (PK)&lt;br/&gt;email&lt;br/&gt;password_hash&lt;br/&gt;first_name&lt;br/&gt;last_name&lt;br/&gt;department_id&lt;br/&gt;role_id" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="240" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="assets" value="&lt;b&gt;assets&lt;/b&gt;&lt;br/&gt;asset_id (PK)&lt;br/&gt;asset_tag&lt;br/&gt;serial_number&lt;br/&gt;category_id&lt;br/&gt;status_id&lt;br/&gt;model&lt;br/&gt;manufacturer&lt;br/&gt;current_department_id&lt;br/&gt;current_user_id&lt;br/&gt;purchase_date&lt;br/&gt;purchase_cost&lt;br/&gt;warranty_end_date&lt;br/&gt;project_id" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="380" y="260" width="280" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="performance_metrics" value="&lt;b&gt;performance_metrics&lt;/b&gt;&lt;br/&gt;metric_id (PK)&lt;br/&gt;asset_id&lt;br/&gt;collection_date&lt;br/&gt;cpu_usage&lt;br/&gt;memory_usage&lt;br/&gt;disk_usage&lt;br/&gt;performance_score&lt;br/&gt;resolution" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="560" width="270" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="predictive_maintenance_forecasts" value="&lt;b&gt;predictive_maintenance_forecasts&lt;/b&gt;&lt;br/&gt;forecast_id (PK)&lt;br/&gt;asset_id&lt;br/&gt;analysis_date&lt;br/&gt;predicted_failure_date&lt;br/&gt;failure_probability&lt;br/&gt;confidence_level&lt;br/&gt;recommended_actions" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="660" y="560" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="hardware_specifications" value="&lt;b&gt;hardware_specifications&lt;/b&gt;&lt;br/&gt;spec_id (PK)&lt;br/&gt;asset_id&lt;br/&gt;processor&lt;br/&gt;processor_speed&lt;br/&gt;ram_gb&lt;br/&gt;storage_gb&lt;br/&gt;storage_type&lt;br/&gt;operating_system&lt;br/&gt;os_version" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="720" y="40" width="250" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="maintenance_logs" value="&lt;b&gt;maintenance_logs&lt;/b&gt;&lt;br/&gt;log_id (PK)&lt;br/&gt;asset_id&lt;br/&gt;maintenance_type&lt;br/&gt;performed_by (FK)&lt;br/&gt;maintenance_date&lt;br/&gt;cost&lt;br/&gt;description&lt;br/&gt;resolution" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="740" y="270" width="250" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="projects" value="&lt;b&gt;projects&lt;/b&gt;&lt;br/&gt;project_id (PK)&lt;br/&gt;project_name&lt;br/&gt;project_code&lt;br/&gt;description&lt;br/&gt;start_date&lt;br/&gt;end_date&lt;br/&gt;budget" style="shape=swimlane;rounded=0;horizontal=0;startSize=28;swimlaneFillColor=#ffffff;strokeColor=#707070;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="500" width="240" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="edge_assets_department" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="apps_department" target="assets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_users" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="users" target="assets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_categories" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="asset_categories" target="assets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_status" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="asset_statuses" target="assets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_resource_recs" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="assets" target="resource_optimization_recommendations">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_recs_department" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="apps_department" target="resource_optimization_recommendations">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_performance" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="assets" target="performance_metrics">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_forecast" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="assets" target="predictive_maintenance_forecasts">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_hardware" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="assets" target="hardware_specifications">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_maintenance" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="assets" target="maintenance_logs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_users_maintenance" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="users" target="maintenance_logs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge_assets_projects" value="" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;endFill=1;strokeWidth=1.4;rounded=0;" edge="1" parent="1" source="assets" target="projects">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
